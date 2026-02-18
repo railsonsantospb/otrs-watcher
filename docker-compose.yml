@@ -1,0 +1,14 @@
+services:
+  otrs-watcher:
+    build: .
+    container_name: otrs-watcher
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: "/data"
+    volumes:
+      - otrs_data:/data
+
+volumes:
+  otrs_data:
